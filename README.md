@@ -1,13 +1,16 @@
 # Dhaba Express Online
 
-Dhaba Express goes online. You turn the restaurant from the Python course into a real **FastAPI** app:
+**Live App:** https://dhaba-online-starter-omega.vercel.app/  
+**API Docs:** https://dhaba-online-starter-omega.vercel.app/docs
+
+Dhaba Express goes online — a **FastAPI** + **Neon PostgreSQL** restaurant ordering app with live order status updates:
 
 - customers register, log in, see the menu, order several dishes, and cancel
 - staff start the kitchen: payment, two stoves, delivery time from the live weather
-- customers watch their order change **live** on a web page
+- customers watch their order change **live** on a web page (Server-Sent Events)
 - staff see a sales report
 
-The web page is **ready** (`app/static`). You build the API behind it. **67 ready tests** tell you when each part works.
+All 7 milestones are implemented, with **67 passing tests** and a polished responsive frontend (`app/static`).
 
 ## 1. Set up (15 minutes)
 
