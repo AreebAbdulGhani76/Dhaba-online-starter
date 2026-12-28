@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhaba Express Online</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 13h16a8 8 0 0 1-16 0Z"/>
+          <path d="M12 5v2"/>
+          <path d="M8 6.5 9 8"/>
+          <path d="M16 6.5 15 8"/>
+          <path d="M7 21h10"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <h1>Dhaba Express <span>Online</span></h1>
+      </span>
+    </a>
+    <div id="who"></div>
+  </div>
+</header>
+
+<main class="wrap main-shell">
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <!-- Shown when nobody is logged in -->
+  <section id="login-box" class="card auth-card">
+    <div class="card-head">
+      <h2>Log in or register</h2>
+      <p class="subtitle">Order freshly cooked dishes or manage the kitchen queue.</p>
+    </div>
+    <form id="login-form" class="stack-form">
+      <label>
+        <span>Username</span>
+        <input name="username" autocomplete="username" required placeholder="e.g. sara_1">
+      </label>
+      <label>
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" required placeholder="Minimum 8 characters">
+      </label>
+      <div class="row actions-row">
+        <button type="submit">Log in</button>
+        <button type="button" id="register-btn" class="ghost">Register</button>
+      </div>
+    </form>
+    <p class="hint">Username: 3 to 20 lowercase letters, numbers, or underscore. Password: at least 8 characters.</p>
+  </section>
+
+  <!-- Customer view -->
+  <div id="shop" class="shop-grid" hidden>
+    <div class="shop-main">
+      <section class="card">
+        <div class="card-head">
+          <h2>Menu</h2>
+          <p class="subtitle">Prepared fresh on order. Delivery times adjust automatically for weather.</p>
+        </div>
+        <div id="menu" class="menu"></div>
+      </section>
+
+      <section class="card">
+        <div class="row between card-head-row">
+          <div>
+            <h2>My orders</h2>
+            <p class="subtitle">Live order tracking updates automatically.</p>
+          </div>
+          <button type="button" id="refresh-btn" class="ghost small">Refresh</button>
+        </div>
+        <ul id="orders" class="orders"></ul>
+      </section>
+    </div>
+
+    <aside class="shop-sidebar">
+      <section class="card checkout-card">
+        <div class="card-head">
+          <h2>Your order</h2>
+        </div>
+        <ul id="cart" class="cart"></ul>
+        <div class="total-bar">
+          <span>Total</span>
+          <span class="total-amount">Rs <b id="cart-total">0</b></span>
+        </div>
+        <form id="order-form" class="stack-form">
+          <label>
+            <span>Delivery address</span>
+            <input name="address" minlength="10" maxlength="200" required placeholder="House 12, Street 4, Gulshan, Karachi">
+          </label>
+          <label>
+            <span>Note (optional)</span>
+            <input name="note" maxlength="200" placeholder="Less spicy please">
+          </label>
+          <button type="submit" class="full-width">Place order</button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Staff view -->
+  <div id="staff" class="staff-grid" hidden>
+    <section class="card kitchen-card">
+      <div class="card-head">
+        <h2>Kitchen dispatch</h2>
+        <p class="subtitle">Pay, cook, and deliver every placed order. Two stoves run concurrently so orders wait their turn.</p>
+      </div>
+      <div class="row dispatch-row">
+        <button type="button" id="cook-btn">Start cooking</button>
+        <span id="cook-result" class="cook-result"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between card-head-row">
+        <div>
+          <h2>Sales report</h2>
+          <p class="subtitle">Revenue counts delivered orders only.</p>
+        </div>
+        <button type="button" id="report-btn" class="ghost small">Refresh</button>
+      </div>
+      <div id="report"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap site-footer">
+  <span>Dhaba Express Online · Sandbox environment (no real payments)</span>
+  <a href="/docs">API Documentation</a>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
